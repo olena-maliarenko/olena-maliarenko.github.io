@@ -5,120 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Olena Maliarenko — Research</title>
 <meta name="description" content="Olena Maliarenko, lawyer. Research on the accountability of private standard-setters and responsibility in global supply chains.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1f2328;
-    --muted: #5b6470;
-    --line: #e3e6ea;
-    --accent: #1d4e89;
-    --bg: #fdfdfc;
+    --sand: #ffffff;      /* page */
+    --linen: #e6edf2;    /* lines, soft fills */
+    --ink: #1f2a33;
+    --muted: #5b6873;
+    --bronze: #1d4e89;   /* links and small accents */
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--sand);
     color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
-    line-height: 1.6;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
   }
-  main {
-    max-width: 720px;
+  a { color: var(--bronze); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; border-radius: 2px; }
+
+  /* banner header */
+  .banner {
+    position: relative;
+    min-height: 460px;
+    background: url("images/banner-2400.jpg") right center / cover no-repeat;
+    display: flex;
+    align-items: center;
+  }
+  .banner::after {               /* soft fade into the page */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), var(--sand));
+    pointer-events: none;
+  }
+  .banner-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 64px 24px 80px;
+    padding: 64px 40px;
   }
-  header h1 {
-    font-size: 2rem;
-    font-weight: normal;
-    margin: 0 0 4px;
-    letter-spacing: 0.01em;
+  .banner h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 7.5vw, 5.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+    max-width: 9em;
   }
-  .role {
+  .banner .role {
+    font-size: 1.05rem;
     color: var(--muted);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.95rem;
-    margin: 0 0 24px;
+    margin: 0;
   }
-  .links {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.9rem;
-    margin: 0 0 40px;
+
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 40px 96px;
   }
-  .links a { margin-right: 18px; }
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-  a:hover { border-bottom-color: var(--accent); }
+  .intro {
+    max-width: 36em;
+    font-size: 1.3rem;
+    line-height: 1.55;
+    margin: 0 0 16px;
+  }
+  .background { max-width: 36em; color: var(--muted); margin: 0 0 12px; }
+  .links { margin: 0 0 72px; }
+
   h2 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 8px;
-    margin: 48px 0 24px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: 2rem;
+    margin: 0 0 8px;
   }
-  .paper { margin: 0 0 40px; }
+  .paper {
+    padding: 32px 0;
+    border-bottom: 1px solid #dfe6ec;
+    max-width: 44em;
+  }
+  .paper:first-of-type { border-top: 1px solid #dfe6ec; }
   .paper h3 {
-    font-size: 1.2rem;
-    font-weight: normal;
+    font-weight: 600;
+    font-size: 1.35rem;
     line-height: 1.35;
-    margin: 0 0 6px;
+    margin: 0 0 8px;
   }
-  .meta {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  .paper .origin { font-style: italic; color: var(--muted); font-size: 1rem; margin: 0 0 14px; }
+  .paper .abstract { margin: 0; }
+  .paper .status { color: var(--muted); font-style: italic; margin: 0; }
+
+  footer {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 40px 56px;
     font-size: 0.85rem;
     color: var(--muted);
-    margin: 0 0 12px;
   }
-  .paper p.abstract { margin: 0 0 12px; font-size: 1rem; }
-  .actions {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.9rem;
-  }
-  .pdf {
-    display: inline-block;
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    padding: 3px 12px;
-  }
-  .pdf:hover { background: var(--accent); color: #fff; }
-  footer {
-    margin-top: 64px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 0.8rem;
-    color: var(--muted);
+
+  @media (max-width: 720px) {
+    .banner {
+      min-height: 0;
+      display: block;
+      background-image: url("images/banner-mobile.jpg");
+      background-size: cover;
+      background-position: right top;
+      padding-top: 46vw;              /* image strip on top, name below */
+    }
+    .banner::after { height: 60%; top: auto; }
+    .banner-inner { padding: 0 22px 8px; }
+    main { padding: 16px 22px 72px; }
+    footer { padding: 0 22px 48px; }
+    .intro { font-size: 1.2rem; }
   }
 </style>
 </head>
 <body>
-<main>
 
-  <header>
+<header class="banner">
+  <div class="banner-inner">
     <h1>Olena Maliarenko</h1>
-    <p class="role">Lawyer · LL.M., Waseda University · Copenhagen</p>
-  </header>
+    <p class="role">Lawyer, LL.M. Waseda University. Copenhagen.</p>
+  </div>
+</header>
 
-  <p>
+<main>
+  <p class="intro">
     I research how private actors set rules that others must follow, and who answers
     for the consequences: private standard-setters and certification schemes, and
     responsibility along global supply chains, including those behind AI.
   </p>
-  <p>
+  <p class="background">
     My background combines legal practice, business and teaching across Ukraine,
     Japan and Denmark.
   </p>
-
-  <p class="links">
-    <a href="https://www.linkedin.com/in/olena-maliarenko">LinkedIn</a>
-  </p>
+  <p class="links"><a href="https://www.linkedin.com/in/olena-maliarenko">LinkedIn</a></p>
 
   <h2>Working papers</h2>
 
   <article class="paper">
     <h3>Evaluating the Marine Stewardship Council’s Governance Through the Lens of Global Administrative Law</h3>
-    <p class="meta">November 2026 · Revised version of the author’s LL.M. thesis, Waseda University (2026)</p>
+    <p class="origin">November 2026. Revised version of the author’s LL.M. thesis, Waseda University (2026).</p>
     <p class="abstract">
       The Marine Stewardship Council (MSC) is a private standard-setter whose certification
       increasingly shapes access to seafood markets and public procurement, yet it operates
@@ -134,13 +171,13 @@
 
   <article class="paper">
     <h3>Too Remote to Be Liable: Doe v. Apple</h3>
-    <p class="meta">Working paper · in preparation</p>
+    <p class="status">Working paper in preparation.</p>
   </article>
-
-  <footer>
-    Working papers are shared for discussion and may differ from any later published version.
-  </footer>
-
 </main>
+
+<footer>
+  Working papers are shared for discussion and may differ from any later published version.
+</footer>
+
 </body>
 </html>
